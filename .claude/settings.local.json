@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /home/user/mobile-front-base/src/assets/pdfs)",
+      "Bash(cp \"/root/.claude/uploads/d3a9a3c5-f6a8-5f07-8f66-c29e02b53777/6141b72f-termodeuso.pdf\" /home/user/mobile-front-base/src/assets/pdfs/termodeuso.pdf)",
+      "Bash(cp \"/root/.claude/uploads/d3a9a3c5-f6a8-5f07-8f66-c29e02b53777/91987878-politicadeprivacidade.pdf\" /home/user/mobile-front-base/src/assets/pdfs/politicadeprivacidade.pdf)"
+    ]
+  }
+}
