@@ -8,49 +8,67 @@ import {
   FlatList,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Feather } from '@expo/vector-icons';
+import {
+  CheckCircle,
+  Archive,
+  DoorOpen,
+  Package,
+  Truck,
+  Shield,
+  Syringe,
+  ClipboardList,
+  Users,
+  Bell,
+  ChevronRight,
+} from 'lucide-react-native';
 import { useAuth } from '../../contexts/auth.context';
 
 const QUICK_ACTIONS = [
-  { icon: 'arrow-up-circle', label: 'Transferir' },
-  { icon: 'arrow-down-circle', label: 'Receber' },
-  { icon: 'file-text', label: 'Extrato' },
-  { icon: 'credit-card', label: 'Pagar' },
-  { icon: 'dollar-sign', label: 'Pix' },
+  { icon: CheckCircle, label: 'Checklist' },
+  { icon: Archive,     label: 'Inventário' },
+  { icon: DoorOpen,    label: 'Portaria' },
 ];
 
-const CARDS = [
-  {
-    id: '1',
-    title: 'Saldo disponível',
-    value: 'R$ 12.480,50',
-    sub: 'Conta Agropolma',
-    color: '#2D7A4E',
-    textColor: '#fff',
-  },
-  {
-    id: '2',
-    title: 'Crédito Rural',
-    value: 'R$ 50.000,00',
-    sub: 'Limite disponível',
-    color: '#1E5C3A',
-    textColor: '#fff',
-  },
-  {
-    id: '3',
-    title: 'Investimentos',
-    value: 'R$ 8.230,00',
-    sub: 'Rendimento mensal',
-    color: '#4CAF7A',
-    textColor: '#fff',
-  },
+const MODULES = [
+  { icon: CheckCircle,   label: 'Checklist' },
+  { icon: Package,       label: 'Estoque' },
+  { icon: Archive,       label: 'Inventário' },
+  { icon: Truck,         label: 'Logística' },
+  { icon: Shield,        label: 'Distribuir EPI' },
+  { icon: Syringe,       label: 'Controle de Vacinas' },
+  { icon: ClipboardList, label: 'Controle de ASO' },
 ];
 
 const ACTIVITIES = [
-  { id: '1', title: 'Venda de insumos', value: '+R$ 3.200,00', date: '08 Jun', positive: true },
-  { id: '2', title: 'Pagamento fornecedor', value: '-R$ 1.500,00', date: '07 Jun', positive: false },
-  { id: '3', title: 'Transferência recebida', value: '+R$ 800,00', date: '06 Jun', positive: true },
-  { id: '4', title: 'Taxa de serviço', value: '-R$ 45,00', date: '05 Jun', positive: false },
+  { id: '2', title: 'Inventário RH',       date: '07 Jun', icon: Users },
+  { id: '3', title: 'Checklist Logística', date: '06 Jun', icon: CheckCircle },
+];
+
+const NEWS = [
+  {
+    id: '1',
+    image: require('../../assets/photo1.jpg'),
+    title: 'Safra 2025 bate recorde no cerrado',
+    subtitle: 'Produtores registram alta de 12% na produtividade',
+  },
+  {
+    id: '2',
+    image: require('../../assets/photo2.jpg'),
+    title: 'Crédito rural ampliado para pequenos produtores',
+    subtitle: 'Novas linhas de financiamento disponíveis',
+  },
+  {
+    id: '3',
+    image: require('../../assets/photo3.jpg'),
+    title: 'Tecnologia no campo: drones aumentam eficiência',
+    subtitle: 'Uso de drones reduz custos em até 30%',
+  },
+  {
+    id: '4',
+    image: require('../../assets/photo4.jpg'),
+    title: 'Sustentabilidade e produção: o novo agro',
+    subtitle: 'Práticas sustentáveis ganham espaço no setor',
+  },
 ];
 
 export function HomeScreen() {
@@ -69,79 +87,84 @@ export function HomeScreen() {
               </Text>
             </View>
             <View>
-              <Text className="text-white/70 text-xs" style={{ fontFamily: 'Poppins_400Regular' }}>
+              <Text className="text-white/70 text-sm" style={{ fontFamily: 'Poppins_400Regular' }}>
                 Olá,
               </Text>
-              <Text className="text-white text-sm" style={{ fontFamily: 'Poppins_600SemiBold' }}>
+              <Text className="text-white text-base" style={{ fontFamily: 'Poppins_600SemiBold' }}>
                 {firstName}
               </Text>
             </View>
           </View>
           <TouchableOpacity className="w-10 h-10 items-center justify-center">
-            <Feather name="bell" size={22} color="#fff" />
+            <Bell size={22} color="#fff" />
           </TouchableOpacity>
         </View>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* cards row */}
-        <FlatList
-          data={CARDS}
-          keyExtractor={(item) => item.id}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 16, gap: 12 }}
-          renderItem={({ item }) => (
-            <View
-              style={{
-                backgroundColor: item.color,
-                borderRadius: 16,
-                padding: 20,
-                width: 220,
-              }}
-            >
-              <Text
-                style={{ color: 'rgba(255,255,255,0.7)', fontSize: 12, fontFamily: 'Poppins_400Regular' }}
-              >
-                {item.title}
-              </Text>
-              <Text
-                style={{ color: item.textColor, fontSize: 22, fontFamily: 'Poppins_700Bold', marginTop: 4 }}
-              >
-                {item.value}
-              </Text>
-              <Text
-                style={{ color: 'rgba(255,255,255,0.6)', fontSize: 11, fontFamily: 'Poppins_400Regular', marginTop: 2 }}
-              >
-                {item.sub}
-              </Text>
-            </View>
-          )}
-        />
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }}>
 
-        {/* quick actions */}
-        <View className="px-5 mb-5">
-          <Text className="text-dark text-sm mb-3" style={{ fontFamily: 'Poppins_600SemiBold' }}>
-            Ações rápidas
+        {/* Últimos acessos — FlatList horizontal */}
+        <View className="mt-4 mb-5">
+          <Text className="text-dark text-base mb-3 px-5" style={{ fontFamily: 'Poppins_600SemiBold' }}>
+            Últimos acessos
           </Text>
-          <View className="flex-row justify-between">
-            {QUICK_ACTIONS.map((action) => (
-              <TouchableOpacity key={action.label} className="items-center gap-y-1.5">
-                <View className="w-12 h-12 rounded-full bg-white items-center justify-center shadow-sm"
-                  style={{ elevation: 2 }}>
-                  <Feather name={action.icon as any} size={20} color="#2D7A4E" />
-                </View>
-                <Text className="text-gray text-xs" style={{ fontFamily: 'Poppins_400Regular' }}>
-                  {action.label}
-                </Text>
-              </TouchableOpacity>
-            ))}
+          <FlatList
+            data={QUICK_ACTIONS}
+            keyExtractor={(item) => item.label}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 20, gap: 16 }}
+            renderItem={({ item }) => {
+              const Icon = item.icon;
+              return (
+                <TouchableOpacity className="items-center gap-y-1.5">
+                  <View
+                    className="w-14 h-14 rounded-full bg-white items-center justify-center"
+                    style={{ elevation: 2 }}
+                  >
+                    <Icon size={22} color="#2D7A4E" />
+                  </View>
+                  <Text className="text-gray text-xs" style={{ fontFamily: 'Poppins_400Regular' }}>
+                    {item.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            }}
+          />
+        </View>
+
+        {/* Todos os módulos — grid normal */}
+        <View className="px-5 mb-5">
+          <Text className="text-dark text-base mb-3" style={{ fontFamily: 'Poppins_600SemiBold' }}>
+            Todos os módulos
+          </Text>
+          <View className="flex-row flex-wrap gap-y-4">
+            {MODULES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <TouchableOpacity
+                  key={item.label}
+                  className="items-center gap-y-1.5"
+                  style={{ width: '25%' }}
+                >
+                  <View
+                    className="w-14 h-14 rounded-full bg-white items-center justify-center"
+                    style={{ elevation: 2 }}
+                  >
+                    <Icon size={22} color="#2D7A4E" />
+                  </View>
+                  <Text className="text-gray text-xs text-center" style={{ fontFamily: 'Poppins_400Regular' }}>
+                    {item.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </View>
 
-        {/* recent activity */}
-        <View className="px-5 mb-6">
-          <Text className="text-dark text-sm mb-3" style={{ fontFamily: 'Poppins_600SemiBold' }}>
+        {/* Atividades recentes — lista normal */}
+        <View className="px-5 mb-5">
+          <Text className="text-dark text-base mb-3" style={{ fontFamily: 'Poppins_600SemiBold' }}>
             Atividades recentes
           </Text>
           <View className="bg-white rounded-2xl overflow-hidden" style={{ elevation: 1 }}>
@@ -153,14 +176,10 @@ export function HomeScreen() {
               >
                 <View className="flex-row items-center gap-x-3">
                   <View
-                    className="w-9 h-9 rounded-full items-center justify-center"
-                    style={{ backgroundColor: item.positive ? '#DCFCE7' : '#FEE2E2' }}
+                    className="w-9 h-9 rounded-full bg-white items-center justify-center"
+                    style={{ elevation: 2 }}
                   >
-                    <Feather
-                      name={item.positive ? 'arrow-down-left' : 'arrow-up-right'}
-                      size={16}
-                      color={item.positive ? '#16A34A' : '#DC2626'}
-                    />
+                    {(() => { const Icon = item.icon; return <Icon size={16} color="#2D7A4E" />; })()}
                   </View>
                   <View>
                     <Text className="text-dark text-sm" style={{ fontFamily: 'Poppins_600SemiBold' }}>
@@ -171,39 +190,52 @@ export function HomeScreen() {
                     </Text>
                   </View>
                 </View>
-                <Text
-                  style={{
-                    fontFamily: 'Poppins_600SemiBold',
-                    fontSize: 13,
-                    color: item.positive ? '#16A34A' : '#DC2626',
-                  }}
-                >
-                  {item.value}
-                </Text>
+                <ChevronRight size={16} color="#9CA3AF" />
               </View>
             ))}
           </View>
         </View>
 
-        {/* agro image banner */}
-        <View className="mx-5 mb-8 rounded-2xl overflow-hidden" style={{ height: 160 }}>
-          <Image
-            source={require('../../assets/photo2.jpg')}
-            style={{ width: '100%', height: '100%' }}
-            resizeMode="cover"
+        {/* Últimas notícias — FlatList horizontal */}
+        <View className="mb-5">
+          <Text className="text-dark text-base mb-3 px-5" style={{ fontFamily: 'Poppins_600SemiBold' }}>
+            Últimas notícias
+          </Text>
+          <FlatList
+            data={NEWS}
+            keyExtractor={(item) => item.id}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
+            renderItem={({ item }) => (
+              <TouchableOpacity
+                style={{ width: 240, borderRadius: 16, overflow: 'hidden', backgroundColor: '#fff', elevation: 2 }}
+                activeOpacity={0.9}
+              >
+                <Image
+                  source={item.image}
+                  style={{ width: '100%', height: 130 }}
+                  resizeMode="cover"
+                />
+                <View style={{ padding: 12 }}>
+                  <Text
+                    style={{ fontFamily: 'Poppins_600SemiBold', fontSize: 13, color: '#1a1a1a' }}
+                    numberOfLines={2}
+                  >
+                    {item.title}
+                  </Text>
+                  <Text
+                    style={{ fontFamily: 'Poppins_400Regular', fontSize: 11, color: '#6B7280', marginTop: 4 }}
+                    numberOfLines={1}
+                  >
+                    {item.subtitle}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            )}
           />
-          <View
-            className="absolute inset-0 px-4 justify-end pb-4"
-            style={{ backgroundColor: 'rgba(0,0,0,0.35)' }}
-          >
-            <Text className="text-white text-sm" style={{ fontFamily: 'Poppins_700Bold' }}>
-              Agropolma
-            </Text>
-            <Text className="text-white/80 text-xs" style={{ fontFamily: 'Poppins_400Regular' }}>
-              Cultivando o futuro com sustentabilidade
-            </Text>
-          </View>
         </View>
+
       </ScrollView>
     </View>
   );

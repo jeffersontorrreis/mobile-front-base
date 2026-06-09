@@ -4,12 +4,14 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SplashScreen } from '../screens/SplashScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { LoginScreen } from '../screens/LoginScreen';
+import { LoadingScreen } from '../screens/LoadingScreen';
 import { AppTabs } from './AppTabs';
 
 export type RootStackParamList = {
   Splash: undefined;
   Onboarding: undefined;
   Login: undefined;
+  Loading: undefined;
   AppTabs: undefined;
 };
 
@@ -29,6 +31,11 @@ export function NavigationRoutes() {
           name="Login"
           component={LoginScreen}
           options={{ animation: 'slide_from_right' }}
+        />
+        <Stack.Screen
+          name="Loading"
+          component={LoadingScreen}
+          options={{ animation: 'fade' }}
         />
         <Stack.Screen
           name="AppTabs"

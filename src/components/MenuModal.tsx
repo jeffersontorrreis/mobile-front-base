@@ -9,30 +9,27 @@ import {
   Dimensions,
   ScrollView,
 } from 'react-native';
-import { Feather } from '@expo/vector-icons';
+import { Building2, Info, ShieldCheck, LogOut, X, ChevronRight, LucideIcon } from 'lucide-react-native';
 import { useAuth } from '../contexts/auth.context';
 
 const { height } = Dimensions.get('window');
 const PANEL_HEIGHT = height * 0.82;
 const DISMISS_THRESHOLD = 100;
 
-const MENU_ITEMS: Array<{ icon: string; label: string; color?: string }> = [
-  { icon: 'user', label: 'Minha conta' },
-  { icon: 'map-pin', label: 'Minha propriedade' },
-  { icon: 'bar-chart-2', label: 'Relatórios' },
-  { icon: 'file-text', label: 'Documentos' },
-  { icon: 'settings', label: 'Configurações' },
-  { icon: 'help-circle', label: 'Ajuda' },
-  { icon: 'shield', label: 'Segurança' },
-  { icon: 'log-out', label: 'Sair', color: '#DC2626' },
+const MENU_ITEMS: Array<{ icon: LucideIcon; label: string; color?: string }> = [
+  { icon: Building2,   label: 'Empresa' },
+  { icon: Info,        label: 'Sobre' },
+  { icon: ShieldCheck, label: 'Segurança' },
+  { icon: LogOut,      label: 'Sair', color: '#DC2626' },
 ];
 
 interface Props {
   visible: boolean;
   onClose: () => void;
+  onSignOut: () => void;
 }
 
-export function MenuModal({ visible, onClose }: Props) {
+export function MenuModal({ visible, onClose, onSignOut }: Props) {
   const { signOut } = useAuth();
   const translateY = useRef(new Animated.Value(PANEL_HEIGHT)).current;
 
@@ -80,7 +77,7 @@ export function MenuModal({ visible, onClose }: Props) {
   const handleItem = (label: string) => {
     if (label === 'Sair') {
       closePanel();
-      setTimeout(() => signOut(), 300);
+      setTimeout(() => { signOut(); onSignOut(); }, 300);
     }
   };
 
@@ -130,7 +127,7 @@ export function MenuModal({ visible, onClose }: Props) {
             className="w-9 h-9 rounded-full bg-gray-light items-center justify-center"
             onPress={closePanel}
           >
-            <Feather name="x" size={18} color="#1A1A1A" />
+            <X size={18} color="#1A1A1A" />
           </TouchableOpacity>
         </View>
 
@@ -152,11 +149,7 @@ export function MenuModal({ visible, onClose }: Props) {
                   className="w-10 h-10 rounded-full items-center justify-center mr-4"
                   style={{ backgroundColor: item.color ? '#FEE2E2' : '#DCFCE7' }}
                 >
-                  <Feather
-                    name={item.icon as any}
-                    size={20}
-                    color={item.color ?? '#2D7A4E'}
-                  />
+                  {(() => { const Icon = item.icon; return <Icon size={20} color={item.color ?? '#2D7A4E'} />; })()}
                 </View>
                 <Text
                   style={{
@@ -168,12 +161,7 @@ export function MenuModal({ visible, onClose }: Props) {
                   {item.label}
                 </Text>
                 {!item.color && (
-                  <Feather
-                    name="chevron-right"
-                    size={18}
-                    color="#9CA3AF"
-                    style={{ marginLeft: 'auto' }}
-                  />
+                  <ChevronRight size={18} color="#9CA3AF" style={{ marginLeft: 'auto' }} />
                 )}
               </TouchableOpacity>
             ))}

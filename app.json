@@ -6,6 +6,10 @@
     "scheme": "agp-mobile",
     "android": {
       "package": "com.anonymous.agpmobile"
-    }
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-font"
+    ]
   }
 }

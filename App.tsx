@@ -1,4 +1,6 @@
-import { View } from 'react-native';
+import { View, LogBox } from 'react-native';
+
+LogBox.ignoreLogs(['The app is running using the Legacy Architecture']);
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
   useFonts,

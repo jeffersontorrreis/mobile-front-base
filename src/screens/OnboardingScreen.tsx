@@ -116,8 +116,8 @@ export function OnboardingScreen({ navigation }: Props) {
         ))}
       </View>
 
-      {/* tap zones */}
-      <View className="absolute inset-0 flex-row" style={{ top: 60, bottom: 220 }}>
+      {/* Zona de toque nas extremidades onde podemos passar ou retorna a imagem. */}
+      <View style={{ position: 'absolute', top: 60, bottom: 220, left: 0, right: 0, flexDirection: 'row' }}>
         <TouchableOpacity style={{ flex: 1 }} onPress={goPrev} activeOpacity={1} />
         <TouchableOpacity style={{ flex: 1 }} onPress={goNext} activeOpacity={1} />
       </View>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Feather } from '@expo/vector-icons';
+import { Home, CreditCard, TrendingUp, ShoppingBag, Menu, LucideIcon } from 'lucide-react-native';
 import { HomeScreen } from '../screens/home/HomeScreen';
 import { CardScreen } from '../screens/home/CardScreen';
 import { LoanScreen } from '../screens/home/LoanScreen';
@@ -10,11 +10,11 @@ import { MenuModal } from '../components/MenuModal';
 
 const Tab = createBottomTabNavigator();
 
-const TAB_ITEMS = [
-  { name: 'Home', label: 'Início', icon: 'home' },
-  { name: 'Card', label: 'Cartão', icon: 'credit-card' },
-  { name: 'Loan', label: 'Crédito', icon: 'trending-up' },
-  { name: 'Shop', label: 'Loja', icon: 'shopping-bag' },
+const TAB_ITEMS: { name: string; label: string; icon: LucideIcon }[] = [
+  { name: 'Home',   label: 'Início',  icon: Home },
+  { name: 'title1', label: 'Titulo1', icon: CreditCard },
+  { name: 'title2', label: 'Titulo2', icon: TrendingUp },
+  { name: 'title3', label: 'Titulo3', icon: ShoppingBag },
 ];
 
 function CustomTabBar({ state, navigation }: any) {
@@ -22,7 +22,11 @@ function CustomTabBar({ state, navigation }: any) {
 
   return (
     <>
-      <MenuModal visible={menuVisible} onClose={() => setMenuVisible(false)} />
+      <MenuModal
+        visible={menuVisible}
+        onClose={() => setMenuVisible(false)}
+        onSignOut={() => navigation.navigate('Onboarding')}
+      />
 
       <View
         style={{
@@ -49,11 +53,7 @@ function CustomTabBar({ state, navigation }: any) {
               onPress={() => navigation.navigate(tab.name)}
               activeOpacity={0.7}
             >
-              <Feather
-                name={tab.icon as any}
-                size={22}
-                color={isFocused ? '#2D7A4E' : '#9CA3AF'}
-              />
+              {(() => { const Icon = tab.icon; return <Icon size={22} color={isFocused ? '#2D7A4E' : '#9CA3AF'} />; })()}
               <Text
                 style={{
                   fontFamily: 'Poppins_400Regular',
@@ -73,7 +73,7 @@ function CustomTabBar({ state, navigation }: any) {
           onPress={() => setMenuVisible(true)}
           activeOpacity={0.7}
         >
-          <Feather name="menu" size={22} color="#9CA3AF" />
+          <Menu size={22} color="#9CA3AF" />
           <Text
             style={{
               fontFamily: 'Poppins_400Regular',
@@ -96,9 +96,9 @@ export function AppTabs() {
       screenOptions={{ headerShown: false }}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Card" component={CardScreen} />
-      <Tab.Screen name="Loan" component={LoanScreen} />
-      <Tab.Screen name="Shop" component={ShopScreen} />
+      <Tab.Screen name="title1" component={CardScreen} />
+      <Tab.Screen name="title2" component={LoanScreen} />
+      <Tab.Screen name="title3" component={ShopScreen} />
     </Tab.Navigator>
   );
 }
