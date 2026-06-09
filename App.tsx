@@ -38,12 +38,12 @@ export default function App() {
   });
 
   if (!nunitoLoaded || !poppinsLoaded) {
-    return <View style={{ flex: 1, backgroundColor: '#2C4A3E' }} />;
+    return <View style={{ flex: 1, backgroundColor: '#FAFAF8' }} />;
   }
 
   return (
     <>
-      <StatusBar style="dark" hidden={true} />
+      <StatusBar style="dark" hidden={false} />
       <GestureHandlerRootView style={{ flex: 1 }}>
         <AuthProvider>
           <NavigationRoutes />
